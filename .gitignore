@@ -1,1 +1,4 @@
-/Points to remember.txt
+venv/
+__pycache__/
+*.pyc
+activity_log.txt/Points to remember.txt

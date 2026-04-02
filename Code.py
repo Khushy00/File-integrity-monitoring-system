@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import glob
 import hashlib
 import os
@@ -166,9 +168,8 @@ def CheckIntegrityHelper(dir,number):
 
 
 ################################# GUI #################################
-
 ctk.set_appearance_mode("dark")  # Modes: system (default), light, dark
-ctk.set_default_color_theme("dark-blue")  # Themes: blue (default), dark-blue, green
+ctk.set_default_color_theme("green")  # Themes: blue (default), dark-blue, green
 
 #Some Variables
 font_data = ("Raleway",14)
@@ -182,17 +183,19 @@ folder=""
 
 #initialising root window
 root = ctk.CTk()
-root.title("  HashLine - A File Integrity Monitor")
+root.title("Advanced File Integrity Monitoring System")
 root.geometry("650x700")#(x,y)
 # root.geometry("")
 #root.resizable(False,True)
-root.wm_iconphoto(False,tk.PhotoImage(file="images/window_icon.png"))
+tk.PhotoImage(file="./images/window_icon.png")
 
 #label1 : Monitor folder 
-label1 = ctk.CTkLabel(master=root,
-                      text="Select a Folder",
-                      text_font=font_data,
-                      text_color=label_text_clr)
+label1 = ctk.CTkLabel(
+    master=root,
+    text="Select a Folder",
+    font=font_data,
+    text_color=label_text_clr
+)
 label1.place(relx=0.35, y=40,anchor=tk.CENTER)#absolute placing
 
 
@@ -214,7 +217,7 @@ browse_btn = ctk.CTkButton( master=root,
                             command=open_file,
                             fg_color=btn_fg_clr,
                             text_color=btn_text_clr,
-                            text_font=font_data,
+                            font=font_data,
                             hover_color=btn_hover_clr,
                             height=40,
                             width=125 )
@@ -225,7 +228,7 @@ browse_btn.place(relx=0.7,y=40,anchor=tk.CENTER)
 label2 = ctk.CTkLabel(master=root,
                       text="(Selected Folder path will appear here)",
                       wraplength=500,
-                      text_font=font_data,
+                      font=font_data,
                       text_color=label_text_clr)
 label2.place(relx=0.5,y=110,anchor=tk.CENTER)
 
@@ -237,7 +240,7 @@ update_baseline_btn = ctk.CTkButton( master=root,
                                      command=lambda:UpdateBaseline(folder,'w'),
                                      fg_color=btn_fg_clr,
                                      text_color=btn_text_clr,
-                                     text_font=font_data,
+                                     font=font_data,
                                      hover_color=btn_hover_clr,
                                      height=40,
                                      width=150 )
@@ -251,7 +254,7 @@ check_integrity_btn = ctk.CTkButton( master=root,
                                      command=lambda:CheckIntegrity(folder,1),
                                      fg_color=btn_fg_clr,
                                      text_color=btn_text_clr,
-                                     text_font=font_data,
+                                     font=font_data,
                                      hover_color=btn_hover_clr,
                                      height=40,
                                      width=125 )
@@ -260,7 +263,7 @@ check_integrity_btn.place(relx=0.5, y=260, anchor=tk.CENTER)
 #label3 : Message Label
 label3 = ctk.CTkLabel( master=root,
                        text="Message : ",
-                       text_font=font_data,
+                       font=font_data,
                        text_color=error_label_clr)
 label3.pack(fill="both", expand=True)
 label3.place(relx=0.5,y=310,anchor=tk.CENTER)
@@ -269,25 +272,54 @@ label3.place(relx=0.5,y=310,anchor=tk.CENTER)
 #label4 : Changed Files
 fc = ctk.CTkLabel( master=root,
                        text="Files Changed :"+spaces,
-                       text_font=font_data,
+                       font=font_data,
                        text_color=label_text_clr)
 fc.pack(fill="both", expand=True)
-fc.place(relx=0.5,y=370,anchor=tk.CENTER)
+fc.place(relx=0.5,y=380,anchor=tk.CENTER)
 
 #label4 : Added Files
 fa = ctk.CTkLabel( master=root,
                        text="Files Added : "+spaces,
-                       text_font=font_data,
+                       font=font_data,
                        text_color=label_text_clr)
 fa.pack(fill="both", expand=True)
-fa.place(relx=0.5,y=470,anchor=tk.CENTER)
+fa.place(relx=0.5,y=450,anchor=tk.CENTER)
 
 #label4 : Removed Files 
 fr = ctk.CTkLabel( master=root,
                        text="Files Removed : "+spaces,
-                       text_font=font_data,
+                       font=font_data,
                        text_color=label_text_clr)
 fr.pack(fill="both", expand=True)
-fr.place(relx=0.5,y=570,anchor=tk.CENTER)
+fr.place(relx=0.5,y=520,anchor=tk.CENTER)
+
+author_label = ctk.CTkLabel(
+    master=root,
+    text="Developed by Khushi",
+    font=("Arial", 12),
+    text_color="gray"
+)
+
+author_label.pack(pady=5)
+
+def clear_results():
+    changed_label.configure(text="Files Changed :")
+    added_label.configure(text="Files Added :")
+    removed_label.configure(text="Files Removed :")
+    message_label.configure(text="Message :")
+
+clear_button = ctk.CTkButton(
+    master=root,
+    text="Clear Results",
+    command=clear_results,
+    width=200,
+    height=40,
+    fg_color="#555555"
+)
+
+clear_button.place(relx=0.5, y=600, anchor=tk.CENTER)
+
+
+root.mainloop()
 
 root.mainloop()
